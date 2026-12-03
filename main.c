@@ -50,7 +50,6 @@ int main(int argc, char *argv[]){
 	//double cnt0 = now_ms();
 	greyscaling(img);
 	//double cnt1 = now_ms();
-	//printf("profiling : %.2f ms\n", cnt1 - cnt0);
 	IMG_SavePNG(img, "output/greyscaled.png");
 
 	SDL_Surface *new_img = img;
@@ -58,7 +57,6 @@ int main(int argc, char *argv[]){
 		//double cnt0 = now_ms();
 		new_img = filtering(img);
 		//double cnt1 = now_ms();
-		//printf("profiling : %.2f ms\n", cnt1 - cnt0);
 		IMG_SavePNG(new_img, "output/filtered.png");
 		SDL_FreeSurface(img);
 	}
@@ -66,20 +64,17 @@ int main(int argc, char *argv[]){
 	//double cnt0 = now_ms();
 	binarising(new_img);
 	//double cnt1 = now_ms();
-	//printf("profiling : %.2f ms\n", cnt1 - cnt0);
 	IMG_SavePNG(new_img, "output/binarised.png");
 
 	SDL_Surface *latest = new_img;
 	//double cnt0 = now_ms();
 	double angle = autoRotate(new_img);
 	//double cnt1 = now_ms();
-	//printf("profiling : %.2f ms\n", cnt1 - cnt0);
 	printf("angle detected : %lf\n\n", angle);
 	if(fabs(angle) > 0.5){
 		//double cnt0 = now_ms();
 		latest = manRotate(new_img, angle);
 		//double cnt1 = now_ms();
-		//printf("profiling : %.2f ms\n", cnt1 - cnt0);
 		IMG_SavePNG(latest, "output/rotated.png");
 		SDL_FreeSurface(new_img);
 	}
@@ -90,7 +85,8 @@ int main(int argc, char *argv[]){
 	//double cnt0 = now_ms();
 	detection(latest, &g, &w);
 	//double cnt1 = now_ms();
-	//printf("profiling : %.2f ms\n", cnt1 - cnt0);
+	
+	//printf("profiling : %.2f ms\n\n", cnt1 - cnt0);
 
 	free_letters(&g);
 	free_letters(&w);
