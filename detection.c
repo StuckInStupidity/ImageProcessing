@@ -230,31 +230,27 @@ void detection(SDL_Surface *image, Letters *g, Letters *w){
 
 	if(max(top_left_x, image->w - bottom_right_x)){
 		rect_x = 0;
-		rect_y = 0;
 		rect_w = top_left_x;
-		rect_h = image->h;
 	}
 	else {
 		rect_x = bottom_right_x;
-		rect_y = 0;
 		rect_w = image->w - bottom_right_x;
+	}
+	if(max(top_left_y, image->h - bottom_right_y)){
+		rect_y = 0;
+		rect_h = top_left_y;
+	}
+	else {
+		rect_y = bottom_right_y;
+		rect_h = image->h - bottom_right_y;
+	}
+	if(max(rect_w, rect_h)){
+		rect_y = 0;
 		rect_h = image->h;
 	}
-	if(max(top_left_y, rect_w)){
+	else {
 		rect_x = 0;
-		rect_y = 0;
 		rect_w = image->w;
-		rect_h = top_left_y;
-		if(max(image->h - bottom_right_y,rect_h)){
-			rect_y = bottom_right_y;
-			rect_h = image->h - bottom_right_y;
-		}
-	}
-	if(max(image->h - bottom_right_y,rect_h)){
-		rect_x = 0;
-		rect_y = bottom_right_y;
-		rect_w = image->w;
-		rect_h = image->h - bottom_right_y;
 	}
 
 	SDL_Rect grid = {top_left_x, top_left_y, bottom_right_x - top_left_x, bottom_right_y - top_left_y};
