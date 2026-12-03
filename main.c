@@ -26,8 +26,9 @@ int main(int argc, char *argv[]){
 		fprintf(stderr, "******************************\n\n");
 		return 1;
 	}
-	
-	//double cnt0 = now_ms();
+
+	double cnt0=0, cnt1=0;
+	//cnt0 = now_ms();
 	int formats = IMG_INIT_PNG | IMG_INIT_JPG;
 	int flags = IMG_Init(formats);
 	if(!(flags & formats)){
@@ -47,34 +48,34 @@ int main(int argc, char *argv[]){
 	img = SDL_ConvertSurfaceFormat(img, PF, 0);
 	SDL_FreeSurface(f);
 	
-	//double cnt0 = now_ms();
+	//cnt0 = now_ms();
 	greyscaling(img);
-	//double cnt1 = now_ms();
+	//cnt1 = now_ms();
 	IMG_SavePNG(img, "output/greyscaled.png");
 
 	SDL_Surface *new_img = img;
 	if(argc==3 && strcmp(argv[2],"with")==0) {
-		//double cnt0 = now_ms();
+		//cnt0 = now_ms();
 		new_img = filtering(img);
-		//double cnt1 = now_ms();
+		//cnt1 = now_ms();
 		IMG_SavePNG(new_img, "output/filtered.png");
 		SDL_FreeSurface(img);
 	}
 	
-	//double cnt0 = now_ms();
+	//cnt0 = now_ms();
 	binarising(new_img);
-	//double cnt1 = now_ms();
+	//cnt1 = now_ms();
 	IMG_SavePNG(new_img, "output/binarised.png");
 
 	SDL_Surface *latest = new_img;
-	//double cnt0 = now_ms();
+	//cnt0 = now_ms();
 	double angle = autoRotate(new_img);
-	//double cnt1 = now_ms();
+	//cnt1 = now_ms();
 	printf("angle detected : %lf\n\n", angle);
 	if(fabs(angle) > 0.5){
-		//double cnt0 = now_ms();
+		//cnt0 = now_ms();
 		latest = manRotate(new_img, angle);
-		//double cnt1 = now_ms();
+		//cnt1 = now_ms();
 		IMG_SavePNG(latest, "output/rotated.png");
 		SDL_FreeSurface(new_img);
 	}
@@ -82,9 +83,9 @@ int main(int argc, char *argv[]){
 	Letters g = {NULL, NULL, 0};
 	Letters w = {NULL, NULL, 0};
 
-	//double cnt0 = now_ms();
+	//cnt0 = now_ms();
 	detection(latest, &g, &w);
-	//double cnt1 = now_ms();
+	//cnt1 = now_ms();
 	
 	//printf("profiling : %.2f ms\n\n", cnt1 - cnt0);
 
