@@ -162,7 +162,7 @@ Letters find_letters(SDL_Surface *image, SDL_Surface *copy, const char *folder, 
 	if(folder) {
 		printf("nb_rows : %d\n", letters.nb_rows); //to avoid autorotate using it again
 		for(int i=0; i < letters.nb_rows; i++){
-			printf("nb lettres : %d\n", letters.row_len[i]);
+			printf("nb_letters : %d\n", letters.row_len[i]);
 		}
 		printf("\n");
 	}
