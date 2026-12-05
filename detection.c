@@ -60,11 +60,14 @@ static SDL_Surface *normalize(SDL_Surface *src){
 }
 
 void free_letters(Letters *l){
-	for(int i=0; i<l->n; i++) SDL_FreeSurface(l->inputs[i]);
+	for(int i=0; i<l->n; i++) SDL_FreeSurface(l->inputs[0][i]);
+	free(l->inputs[0]);
 	free(l->inputs);
-	free(l->row_len);
+	free(l->cx[0]);
 	free(l->cx);
+	free(l->cy[0]);
 	free(l->cy);
+	free(l->row_len);
 }
 
 static int cmp_cx(const void *a, const void *b){
@@ -148,16 +151,26 @@ Letters find_letters(SDL_Surface *image, SDL_Surface *copy, const char *folder, 
 	}
 	qsort(arr + start, n - start, sizeof(L), cmp_cx);
 	letters.nb_rows = row + 1;
-	letters.inputs = malloc(n * sizeof(SDL_Surface *));
-	letters.row_len = calloc(letters.nb_rows, sizeof(int));
 	letters.n = n;
-	letters.cx = malloc(n * sizeof(int));
-	letters.cy = malloc(n * sizeof(int));
+	letters.row_len = calloc(letters.nb_rows, sizeof(int));
+	letters.inputs = malloc(letters.nb_rows * sizeof(SDL_Surface **));
+	letters.cx = malloc(letters.nb_rows * sizeof(int *));
+	letters.cy = malloc(letters.nb_rows * sizeof(int *));
+	SDL_Surface **inputs = malloc(n * sizeof(SDL_Surface *));
+	int *cx = malloc(n * sizeof(int));
+	int *cy = malloc(n * sizeof(int));
 	for(int i=0;i<n;i++){
-		letters.inputs[i] = arr[i].s;
+		inputs[i] = arr[i].s;
+		cx[i] = arr[i].cx;
+		cy[i] = arr[i].cy;
 		letters.row_len[arr[i].row]++;
-		letters.cx[i] = arr[i].cx;  //For autorotation only
-		letters.cy[i] = arr[i].cy;  //For autorotation only
+	}
+	int k = 0;
+	for(int i=0;i<letters.nb_rows;i++){
+		letters.inputs[i] = inputs + k;
+		letters.cx[i] = cx + k;
+		letters.cy[i] = cy + k;
+		k += letters.row_len[i];
 	}
 	if(folder) {
 		printf("nb_rows : %d\n", letters.nb_rows); //to avoid autorotate using it again
