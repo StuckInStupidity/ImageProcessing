@@ -4,12 +4,12 @@
 #include "misc.h"
 
 typedef struct {
-	SDL_Surface **inputs;
+	SDL_Surface ***inputs;
 	int *row_len;
 	int nb_rows;
 	int n;
-	int *cx;       //For autorotation only
-	int *cy;       //For autorotation only
+	int **cx;       //For autorotation only
+	int **cy;       //For autorotation only
 } Letters;
 
 void detection(SDL_Surface *image, Letters *g, Letters *w);
