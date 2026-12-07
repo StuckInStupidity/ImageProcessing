@@ -39,9 +39,20 @@ double autoRotate(SDL_Surface *image){
 		double s = sin(angle*M_PI/180);
 		memset(buckets,0,size*sizeof(int));
 		for(int i=0; i<l.n; i++) {
-			int index = (int)((l.cy[0][i]*c - l.cx[0][i]*s + image->w) / BUCKET);
+			int index = (int)((l.cy[0][i]*c - l.cx[0][i]*s + image->w) / BUCKET); //
 			buckets[index]++;
 		}
+		/* Other way : find_letters stores every center in one malloc of n ints, with the rows placed one after another.
+		l.cx[r] is just a pointer to where row r starts in that block
+		So l.cx[r][k] is the same cell as l.cx[0][offset_r + k], where offset_r is the total length of rows 0 to r−1
+		The [r][k] loop goes through every row and every letter of each row, so it covers exactly n cells in order
+		The [0][i] loop covers the same n cells in the same order, starting from the beginning of the block
+		for(int r=0; r<l.nb_rows; r++){
+			for(int k=0; k<l.row_len[r]; k++){
+				int index = (int)((l.cy[r][k]*c - l.cx[r][k]*s + image->w) / BUCKET);
+				buckets[index]++;
+			}
+		}*/
 		ull cnt = 0;
 		for(int i=0; i<size; i++) cnt+=(ull)buckets[i]*buckets[i];
 		if(cnt > best_cnt){
