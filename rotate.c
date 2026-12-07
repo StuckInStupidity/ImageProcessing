@@ -39,7 +39,7 @@ double autoRotate(SDL_Surface *image){
 		double s = sin(angle*M_PI/180);
 		memset(buckets,0,size*sizeof(int));
 		for(int i=0; i<l.n; i++) {
-			int index = (int)((l.cy[i]*c - l.cx[i]*s + image->w) / BUCKET);
+			int index = (int)((l.cy[0][i]*c - l.cx[0][i]*s + image->w) / BUCKET);
 			buckets[index]++;
 		}
 		ull cnt = 0;
