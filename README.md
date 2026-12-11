@@ -89,13 +89,13 @@ threshold detected : 142
 angle detected : -1.500000
 
 nb_rows : 3
-nb lettres : 4
-nb lettres : 4
-nb lettres : 4
+nb_letters : 4
+nb_letters : 4
+nb_letters : 4
 
 nb_rows : 2
-nb lettres : 5
-nb lettres : 3
+nb_letters : 5
+nb_letters : 3
 ```
 
 The first `nb_rows` block describes the grid, the second one the word list.
