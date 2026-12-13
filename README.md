@@ -27,7 +27,7 @@ and to the word list, ready to be fed to a character recognition step.
 
 ## Build
 
-From the project folder:
+From the project folder, in the terminal (Powershell not GitBash):
 
 ```
 C:\TDM-GCC-64\bin\mingw32-make.exe main.exe
