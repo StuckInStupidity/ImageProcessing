@@ -3,6 +3,8 @@
 
 #include "misc.h"
 
+#define DIMENSION 28
+
 typedef struct {
 	SDL_Surface ***inputs;
 	int *row_len;
