@@ -3,7 +3,6 @@
 #include <math.h>
 #include "detection.h"
 
-#define DIMENSION 28
 #define BOX 20
 #define AREA 2000
 #define NB_PIXELS 20
