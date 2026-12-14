@@ -87,7 +87,7 @@ int main(int argc, char *argv[]){
 	detection(latest, &g, &w);
 	//cnt1 = now_ms();
 	
-	//printf("profiling : %.2f ms\n\n", cnt1 - cnt0);
+	printf("profiling : %.2f ms\n\n", cnt1 - cnt0);
 
 	free_letters(&g);
 	free_letters(&w);
