@@ -175,6 +175,9 @@ def main():
                 counters[label] += 1
 
     used_fonts.sort()
+    total = 0
+    for label in range(26):
+        total += counters[label]
     with open("fonts_used.txt", "w") as file:
         file.write(str(total) + " images written in training/ (" + str(len(used_fonts)) + " fonts used)\n")
         file.write("\n")
