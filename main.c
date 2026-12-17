@@ -26,7 +26,17 @@ void help(){
 int main(int argc, char *argv[]){
 
 	help();
-
+	
+	if(argc==2 && strcmp(argv[1],"train")==0){
+		if(!(IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG)){
+			fprintf(stderr, "%s\n", IMG_GetError());
+			return 1;
+		}
+		train_network("training", "data.bin");
+		IMG_Quit();
+		return 0;
+	}
+	
 	if(argc<2 || argc>3){
 		fprintf(stderr, "************\n");
 		fprintf(stderr, "error : args\n");
