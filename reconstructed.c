@@ -27,23 +27,6 @@ on aurait pu faire ligne par ligne opposé ex:
 1 2
  \ \
   4 5
-mais : 
-Moins de calculs : 26 triangles au lieu de centaines de lignes par mot
-Plus rapide : c'est le GPU qui remplit les triangles
-Code plus simple : un seul appel à SDL_RenderGeometry
-
-pk on ecris pas ca non plus : 
-SDL_Vertex v[T*3];   // 78 sommets
-SDL_Vertex centre = {{(x0+x1)/2, (y0+y1)/2}, fill, {0,0}};
-for (int k = 0; k < T; k++){
-	v[3*k]     = centre;                                    // coin 1
-	v[3*k + 1] = (SDL_Vertex){pt[k], fill, {0,0}};          // coin 2
-	v[3*k + 2] = (SDL_Vertex){pt[(k+1) % T], fill, {0,0}};  // coin 3
-}
-SDL_RenderGeometry(renderer, NULL, v, T*3, NULL, 0);
-=> pour opti la memoire : 
-sans id : 78 sommets × 20 = environ 1 560 octets
-avec id : 27 sommets × 20 + 78 numéros × 4 = environ 850 octets
 */
 
 int highlight(SDL_Renderer *renderer, Frame F, Pos p, SDL_Color fill){
