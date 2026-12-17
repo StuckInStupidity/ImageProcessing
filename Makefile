@@ -19,7 +19,10 @@ opti.exe: $(SRC) $(wildcard *.h) | dirs
 clean:
 	-del /Q output\*.png output\grid\*.png output\wordlist\*.png
 
-terminate: clean
+untrain:
+	-del /Q training\*.png fonts_used.txt
+
+terminate:
 	-del /Q main.exe opti.exe
 
 # First target (dirs) = launch by a simple "mingw32-make"
