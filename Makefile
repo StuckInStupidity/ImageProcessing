@@ -2,7 +2,7 @@ CC      = C:/TDM-GCC-64/bin/gcc.exe
 IFLAGS  = -IC:/SDL2/include/SDL2 -IC:/SDL2_image/include/SDL2 -IC:/SDL2_ttf/include/SDL2
 LFLAGS  = -LC:/SDL2/lib -LC:/SDL2_image/lib -LC:/SDL2_ttf/lib -lmingw32 -lSDL2main -lSDL2_ttf -lSDL2_image -lSDL2
 OFLAGS  = -O2
-SRC     = main.c processing.c rotate.c detection.c ann.c solver.c reconstructed.c
+SRC     = main.c processing.c rotate.c detection.c ann.c train.c solver.c reconstructed.c
 
 dirs:
 	@if not exist output mkdir output
