@@ -143,21 +143,12 @@ def find_fonts(fonts_folder):
             fonts.append((path, name))
     return fonts
 
-
-def clear_training():
-    # old images would mix with the new ones
-    for file_name in os.listdir("training"):
-        if file_name.endswith(".png"):
-            os.remove(os.path.join("training", file_name))
-
-
 def main():
     if len(sys.argv) != 3:
         print("usage : python make_training.py fonts_folder variants")
         sys.exit(1)
     fonts_folder = sys.argv[1]
     variants = int(sys.argv[2])
-    clear_training()
     fonts = find_fonts(fonts_folder)
     random.seed(0)
     counters = [0] * 26
@@ -185,14 +176,12 @@ def main():
 
     used_fonts.sort()
     with open("fonts_used.txt", "w") as file:
+        file.write(str(total) + " images written in training/ (" + str(len(used_fonts)) + " fonts used)\n")
+        file.write("\n")
+        for label in range(26):
+            file.write(chr(ord("A") + label) + " : " + str(counters[label]) + "\n")
+        file.write("\n")
         for font_name in used_fonts:
             file.write(font_name + "\n")
-    total = 0
-    for label in range(26):
-        total += counters[label]
-    print(str(total) + " images written in training/ (" + str(len(used_fonts)) + " fonts used, list in fonts_used.txt)")
-    for label in range(26):
-        print(chr(ord("A") + label) + " : " + str(counters[label]))
-
 
 main()
