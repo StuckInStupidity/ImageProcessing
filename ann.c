@@ -3,18 +3,12 @@
 #include <math.h>
 #include "ann.h"
 
-#define NB_INPUTS 784
-#define NB_HIDDEN 128
-#define NB_OUTPUTS 26
-#define EPOCHS 10
-#define LEARNING_RATE 0.01
-
-static double hidden[NB_HIDDEN]; //kept by forward for backward
-static double hidden_weights[NB_HIDDEN][NB_INPUTS];
-static double hidden_bias[NB_HIDDEN];
-static double output_weights[NB_OUTPUTS][NB_HIDDEN];
-static double output_bias[NB_OUTPUTS];
-static double probabilities[NB_OUTPUTS];
+double hidden[NB_HIDDEN]; //kept by forward for backward
+double hidden_weights[NB_HIDDEN][NB_INPUTS];
+double hidden_bias[NB_HIDDEN];
+double output_weights[NB_OUTPUTS][NB_HIDDEN];
+double output_bias[NB_OUTPUTS];
+double probabilities[NB_OUTPUTS];
 
 void surface_to_inputs(SDL_Surface *letter, double inputs[NB_INPUTS]){
 	Uint32 *pixels = (Uint32 *)letter->pixels;
