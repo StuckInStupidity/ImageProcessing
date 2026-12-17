@@ -5,6 +5,7 @@ OFLAGS  = -O2
 SRC     = main.c processing.c rotate.c detection.c ann.c train.c solver.c reconstructed.c
 
 dirs:
+	@if not exist training mkdir training
 	@if not exist output mkdir output
 	@if not exist output\grid mkdir output\grid
 	@if not exist output\wordlist mkdir output\wordlist

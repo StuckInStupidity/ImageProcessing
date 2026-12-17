@@ -5,11 +5,14 @@
 #include "ann.h"
 #include "solver.h"
 #include "reconstructed.h"
+#include "train.h"
 #include <string.h>
 #include <ctype.h>
 #include <math.h>
 #include <stdio.h>
 #include <stdlib.h>
+
+#define GENERATE_TRAINING "python make_training.py C:\\Windows\\Fonts 6"
 
 double now_ms(){
     return (double)SDL_GetPerformanceCounter()*1000.0/SDL_GetPerformanceFrequency();
@@ -19,20 +22,29 @@ void help(){
 	printf("\n*********************************************\n");
 	printf("Usage : main.exe image.png predica\n");
 	printf("\tpredica : with -> apply median filter\n");
-	printf("\tpredica is OPTIONAL\n");
+	printf("\tpredica is OPTIONAL\n\n");
+	printf("Or another usage : main.exe train\n");
 	printf("*********************************************\n\n");
 }
 
 int main(int argc, char *argv[]){
 
 	help();
+
+	double cnt0=0, cnt1=0;
+	cnt0 = now_ms();
 	
 	if(argc==2 && strcmp(argv[1],"train")==0){
+		printf("%s\n", GENERATE_TRAINING);
+		fflush(stdout);
+		if(system(GENERATE_TRAINING) != 0) fprintf(stderr, "warning : make_training.py failed\n");
 		if(!(IMG_Init(IMG_INIT_PNG) & IMG_INIT_PNG)){
 			fprintf(stderr, "%s\n", IMG_GetError());
 			return 1;
 		}
+		//cnt0 = now_ms();
 		train_network("training", "data.bin");
+		//cnt1 = now_ms();
 		IMG_Quit();
 		return 0;
 	}
@@ -43,9 +55,6 @@ int main(int argc, char *argv[]){
 		fprintf(stderr, "************\n\n");
 		return 1;
 	}
-
-	double cnt0=0, cnt1=0;
-	cnt0 = now_ms();
 
 	if(SDL_Init(SDL_INIT_VIDEO)!=0){
 		fprintf(stderr, "%s\n", SDL_GetError());
@@ -160,9 +169,7 @@ int main(int argc, char *argv[]){
 	cnt1 = now_ms();
 	printf("profiling : %.2f ms\n\n", cnt1 - cnt0);
 
-	//cnt0 = now_ms();
 	construct(renderer, g.nb_rows, g.row_len[0], w.nb_rows, win_h, win_w, grid, p);
-	//cnt1 = now_ms();
 
 	free_identified(grid, grid_confidence);
 	free_identified(words, words_confidence);
