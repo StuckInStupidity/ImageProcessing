@@ -18,7 +18,7 @@ static void trie_free(Node *n){
     free(n);
 }
 
-static int trie_insert(Node *root, const char *w, int idx){
+static int trie_insert(Node *root, const char *w, int id){
     Node *cur = root;
     for (; *w; w++) {
         int c = *w - 'A';
@@ -26,7 +26,7 @@ static int trie_insert(Node *root, const char *w, int idx){
         cur = cur->child[c];
     }
     if (cur->word >= 0) return -1; // doublon : le premier garde sa place
-    cur->word = idx;
+    cur->word = id;
     return 0;
 }
 
